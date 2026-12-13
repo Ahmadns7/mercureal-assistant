@@ -27,7 +27,6 @@
         POST_NOTIFICATIONS (Android 13+): shows the local reminder notification. Requested the
         first time a reminder is set.
     -->
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <!--
         SCHEDULE_EXACT_ALARM: lets reminders fire at the exact minute (setExactAndAllowWhileIdle).
