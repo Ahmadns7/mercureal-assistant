@@ -67,9 +67,12 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Falls back to debug signing when no release keystore is configured, so CI still builds.
-            signingConfig = if (signingConfigs.getByName("release").storeFile != null)
-                signingConfigs.getByName("release") else signingConfigs.getByName("debug")
+            // Only sign release builds with the release keystore. Falling back to the
+            // debug key would ship a "release" APK anyone can re-sign/impersonate with
+            // the public debug key; without a keystore the release build stays unsigned.
+            if (signingConfigs.getByName("release").storeFile != null) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 
